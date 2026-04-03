@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>NPC-Agent · 灵境仙缘</title>
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/web/styles.css">
+</head>
+<body>
+  <!-- 水墨网格背景 -->
+  <div class="bg-grid"></div>
+  <!-- 仙鹤/远山装饰（纯视觉，无交互） -->
+  <div class="decor-mountain" style="position:fixed; bottom:0; left:0; width:100%; height:200px; background:url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 200\"><path fill=\"rgba(70,60,45,0.1)\" d=\"M0,200 L0,150 Q100,100 200,130 T400,110 T600,140 T800,100 T1000,130 T1200,110 L1200,200 Z\"/><path fill=\"rgba(50,40,30,0.08)\" d=\"M0,200 L0,170 Q150,140 300,160 T600,150 T900,170 T1200,140 L1200,200 Z\"/></svg>') repeat-x bottom; pointer-events:none; z-index:0;"></div>
+  <div class="decor-crane" style="position:fixed; top:12%; right:5%; width:80px; height:80px; background:url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><path fill=\"none\" stroke=\"rgba(100,80,60,0.25)\" stroke-width=\"1.5\" d=\"M20,50 Q35,35 50,45 Q65,55 80,40 M40,60 Q45,55 55,60 M48,45 Q50,35 58,38\"/></svg>') no-repeat; pointer-events:none; z-index:0;"></div>
+
+  <header class="topbar">
+    <h1>NPC-Agent · 灵境仙缘</h1>
+    <div id="connState" class="badge">API 连接中...</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="single">单角色对话</button>
+    <button class="tab-btn" data-tab="group">群聊自主模式</button>
+    <button class="tab-btn" data-tab="extract">上传提取角色</button>
+  </nav>
+
+  <main class="panel-wrap">
+    <section id="tab-single" class="panel active">
+      <h2>单角色对话</h2>
+      <div class="row">
+        <select id="singleCharacter"></select>
+        <button id="singleStart">开始会话</button>
+      </div>
+      <div id="singleChatBox" class="chat-box"></div>
+      <div class="row">
+        <input id="singleInput" placeholder="输入消息...">
+        <button id="singleSend">发送</button>
+      </div>
+    </section>
+
+    <section id="tab-group" class="panel">
+      <h2>群聊自主模式</h2>
+      <div class="row">
+        <select id="groupCharacters" multiple></select>
+        <input id="groupTopic" placeholder="可选话题，如：修仙大道">
+      </div>
+      <div class="row">
+        <button id="groupCreate">创建群聊</button>
+        <button id="groupStartAuto">开始自主聊天</button>
+        <button id="groupPauseAuto">暂停</button>
+        <button id="groupResumeAuto">恢复</button>
+        <button id="groupStopAuto">停止</button>
+      </div>
+      <div id="groupChatBox" class="chat-box"></div>
+      <div class="row">
+        <input id="groupInput" placeholder="输入你的消息...">
+        <select id="groupTarget"></select>
+        <button id="groupSend">发送</button>
+      </div>
+    </section>
+
+    <section id="tab-extract" class="panel">
+      <h2>上传提取角色</h2>
+      <div class="row">
+        <input id="extractFile" type="file" accept=".txt,.pdf">
+        <button id="extractUpload">上传并提取</button>
+      </div>
+      <textarea id="extractJson" class="json-box" placeholder="提取结果将显示在这里，可编辑 JSON"></textarea>
+      <div class="row">
+        <button id="extractSave">保存角色</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="/web/app.js"></script>
+</body>
+</html>
